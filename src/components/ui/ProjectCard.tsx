@@ -14,11 +14,11 @@ function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       to={`/works/${project.slug}`}
-      className="group block"
+      className="group block min-w-0"
       aria-label={`View project: ${project.title}`}
     >
       {/* Project Image */}
-      <div className="relative aspect-[4/3] overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
         {!imageError ? (
           <img
             src={project.thumbnail}
@@ -33,7 +33,9 @@ function ProjectCard({ project }: ProjectCardProps) {
               PROJECT PREVIEW
             </span>
 
-            <span className="display-heading text-3xl">{project.title}</span>
+            <span className="display-heading break-words text-center text-3xl">
+              {project.title}
+            </span>
           </div>
         )}
 
@@ -44,17 +46,17 @@ function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Project Information */}
-      <div className="flex items-start justify-between gap-4 py-5">
-        <div>
+      <div className="flex min-w-0 items-start justify-between gap-3 py-5">
+        <div className="min-w-0 flex-1">
           <p className="mono-text mb-2 text-[var(--color-muted)]">
             {project.category}
           </p>
 
-          <h3 className="display-heading text-3xl sm:text-4xl">
+          <h3 className="display-heading break-words text-3xl sm:text-4xl">
             {project.title}
           </h3>
 
-          <p className="mt-2 max-w-md text-sm leading-6 text-[var(--color-muted)]">
+          <p className="mt-2 max-w-md break-words text-sm leading-6 text-[var(--color-muted)]">
             {project.shortDescription}
           </p>
         </div>

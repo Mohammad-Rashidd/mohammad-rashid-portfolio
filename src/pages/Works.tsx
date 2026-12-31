@@ -8,6 +8,7 @@ function Works() {
       <SectionHeading
         title="ALL WORKS"
         subtitle="MY PROJECTS / SELECTED CREATIONS"
+        className="text-center"
       />
 
       <div className="mb-12 max-w-2xl">
