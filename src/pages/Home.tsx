@@ -3,7 +3,6 @@ import FeaturedWorks from "../sections/FeaturedWorks/FeaturedWorks";
 import Services from "../sections/Services/Services";
 import AboutPreview from "../sections/AboutPreview/AboutPreview";
 import FAQ from "../sections/FAQ/FAQ";
-import Footer from "../sections/Footer/Footer";
 
 function Home() {
   return (
@@ -13,7 +12,6 @@ function Home() {
       <Services />
       <AboutPreview />
       <FAQ />
-      <Footer />
     </>
   );
 }

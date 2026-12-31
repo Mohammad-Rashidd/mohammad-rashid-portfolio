@@ -7,7 +7,9 @@ export const personalInfo: PersonalInfo = {
     "I build responsive web applications and scalable backend solutions using modern web technologies.",
   location: "Kerala, India",
 
-  // Add your actual contact details later.
+  email: "rashidmohammad0912@gmail.com",
+  phone: "7736373236",
+
   profileImage: "/images/profile.jpg",
   resumeUrl: "/resume.pdf",
 };
