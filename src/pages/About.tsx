@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownToLine, ArrowUpRight, MapPin } from "lucide-react";
 
 import SectionHeading from "../components/ui/SectionHeading";
@@ -6,18 +7,29 @@ import { education } from "../data/education";
 import { skillCategories } from "../data/skills";
 
 function About() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = {
+    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  };
+
   return (
     <section className="page-container min-h-screen section-spacing">
       {/* Page Heading */}
-      <SectionHeading
-        title="ABOUT ME"
-        subtitle="GET TO KNOW ME / MY BACKGROUND"
-        className="text-center"
-      />
+      <motion.div {...reveal}>
+        <SectionHeading
+          title="ABOUT ME"
+          subtitle="GET TO KNOW ME / MY BACKGROUND"
+          className="text-center"
+        />
+      </motion.div>
 
       {/* Introduction */}
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
-        <div>
+        <motion.div {...reveal}>
           <p className="mb-4 font-mono text-sm text-[var(--color-muted)]">
             WHO I AM
           </p>
@@ -49,10 +61,20 @@ function About() {
             <MapPin size={16} />
             {personalInfo.location}
           </div>
-        </div>
+        </motion.div>
 
         {/* Profile Image */}
-        <div className="mx-auto w-full max-w-md">
+        <motion.div
+          initial={
+            shouldReduceMotion
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.95 }
+          }
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mx-auto w-full max-w-md"
+        >
           <div className="overflow-hidden border border-[var(--color-border)]">
             <img
               src={personalInfo.profileImage}
@@ -60,20 +82,45 @@ function About() {
               className="block aspect-[4/5] w-full object-cover"
             />
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Technical Skills */}
       <div className="mt-28">
-        <SectionHeading
-          title="TECHNICAL EXPERTISE"
-          subtitle="MY SKILLS / TECHNOLOGIES"
-        />
+        <motion.div {...reveal}>
+          <SectionHeading
+            title="TECHNICAL EXPERTISE"
+            subtitle="MY SKILLS / TECHNOLOGIES"
+          />
+        </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: shouldReduceMotion ? 0 : 0.12,
+              },
+            },
+          }}
+          className="grid grid-cols-1 gap-5 md:grid-cols-2"
+        >
           {skillCategories.map((category) => (
-            <div
+            <motion.div
               key={category.id}
+              variants={{
+                hidden: shouldReduceMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 25 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, ease: "easeOut" },
+                },
+              }}
               className="border border-[var(--color-border)] p-6 sm:p-8"
             >
               <h3 className="mb-6 font-mono text-sm font-semibold tracking-wider">
@@ -90,19 +137,44 @@ function About() {
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Education */}
       <div className="mt-28">
-        <SectionHeading title="EDUCATION" subtitle="MY ACADEMIC BACKGROUND" />
+        <motion.div {...reveal}>
+          <SectionHeading title="EDUCATION" subtitle="MY ACADEMIC BACKGROUND" />
+        </motion.div>
 
-        <div className="space-y-6">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: shouldReduceMotion ? 0 : 0.12,
+              },
+            },
+          }}
+          className="space-y-6"
+        >
           {education.map((item) => (
-            <div
+            <motion.div
               key={item.id}
+              variants={{
+                hidden: shouldReduceMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 25 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, ease: "easeOut" },
+                },
+              }}
               className="border border-[var(--color-border)] p-6 sm:p-8"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -128,13 +200,16 @@ function About() {
                   {item.description}
                 </p>
               )}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Resume and Contact */}
-      <div className="mt-28 border border-[var(--color-border)] p-8 text-center sm:p-12">
+      <motion.div
+        {...reveal}
+        className="mt-28 border border-[var(--color-border)] p-8 text-center sm:p-12"
+      >
         <p className="mb-4 font-mono text-xs tracking-widest text-[var(--color-muted)]">
           LET'S WORK TOGETHER
         </p>
@@ -166,7 +241,7 @@ function About() {
             <ArrowUpRight size={17} />
           </a>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

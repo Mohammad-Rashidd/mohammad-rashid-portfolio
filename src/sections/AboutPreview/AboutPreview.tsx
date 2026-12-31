@@ -1,21 +1,53 @@
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 
 import SectionHeading from "../../components/ui/SectionHeading";
 import Button from "../../components/ui/Button";
 import { personalInfo } from "../../data/personal";
 import { skillCategories } from "../../data/skills";
+
 function AboutPreview() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 25,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.6,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
   return (
     <section className="page-container section-spacing">
-      <SectionHeading
-        title="A LITTLE ABOUT ME"
-        subtitle="GET TO KNOW ME / 2026"
-        className="text-center"
-      />
+      {/* Section Heading */}
+      <motion.div
+        variants={itemVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        <SectionHeading
+          title="A LITTLE ABOUT ME"
+          subtitle="GET TO KNOW ME / 2026"
+          className="text-center"
+        />
+      </motion.div>
 
       <div className="grid gap-12 md:grid-cols-2 md:items-center">
         {/* Introduction */}
-        <div>
+        <motion.div
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <p className="mono-text mb-5 text-sm text-[var(--color-muted)]">
             WHO I AM
           </p>
@@ -32,10 +64,16 @@ function AboutPreview() {
           <Button to="/about" variant="outline">
             MORE ABOUT ME <ArrowUpRight size={16} />
           </Button>
-        </div>
+        </motion.div>
 
         {/* Skills */}
-        <div className="border border-[var(--color-border)] p-6 sm:p-8">
+        <motion.div
+          className="border border-[var(--color-border)] p-6 sm:p-8"
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <p className="mono-text mb-8 text-sm text-[var(--color-muted)]">
             TECHNOLOGIES I WORK WITH
           </p>
@@ -60,7 +98,7 @@ function AboutPreview() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,12 +1,38 @@
 import { useState } from "react";
 import { ArrowDownRight } from "lucide-react";
 import { Link } from "react-router";
+import { motion, useReducedMotion } from "motion/react";
 
 import { personalInfo } from "../../data/personal";
 import Button from "../../components/ui/Button";
 
 function Hero() {
   const [imageError, setImageError] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.15,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 25,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.7,
+        ease: "easeOut" as const,
+      },
+    },
+  };
 
   return (
     <section
@@ -15,38 +41,63 @@ function Hero() {
     >
       <div className="page-container grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         {/* Left Content */}
-        <div className="order-2 lg:order-1">
+        <motion.div
+          className="order-2 lg:order-1"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {/* Introduction */}
-          <p className="mono-text mb-5 text-[var(--color-muted)]">HELLO, I'M</p>
+          <motion.p
+            variants={itemVariants}
+            className="mono-text mb-5 text-[var(--color-muted)]"
+          >
+            HELLO, I'M
+          </motion.p>
 
           {/* Name */}
-          <h1 className="display-heading text-[clamp(3.5rem,14vw,10rem)] leading-[0.85]">
+          <motion.h1
+            variants={itemVariants}
+            className="display-heading text-[clamp(3.5rem,14vw,10rem)] leading-[0.85]"
+          >
             MOHAMMAD
             <br />
             RASHID<span className="text-[var(--color-muted)]">.</span>
-          </h1>
+          </motion.h1>
 
           {/* Role */}
-          <h2 className="mt-8 font-mono text-sm font-medium tracking-[0.18em] sm:text-base">
+          <motion.h2
+            variants={itemVariants}
+            className="mt-8 font-mono text-sm font-medium tracking-[0.18em] sm:text-base"
+          >
             {personalInfo.role.toUpperCase()}
-          </h2>
+          </motion.h2>
 
           {/* Description */}
-          <p className="body-text mt-5 max-w-lg text-sm leading-8 sm:text-base">
+          <motion.p
+            variants={itemVariants}
+            className="body-text mt-5 max-w-lg text-sm leading-8 sm:text-base"
+          >
             {personalInfo.shortDescription}
-          </p>
+          </motion.p>
 
           {/* Availability */}
           {personalInfo.availability === true && (
-            <div className="mt-8 inline-flex items-center gap-3 border border-[var(--color-border)] px-4 py-3">
+            <motion.div
+              variants={itemVariants}
+              className="mt-8 inline-flex items-center gap-3 border border-[var(--color-border)] px-4 py-3"
+            >
               <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
 
               <span className="mono-text">AVAILABLE FOR WORK</span>
-            </div>
+            </motion.div>
           )}
 
           {/* Actions */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div
+            variants={itemVariants}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
             <Button to="/works" variant="primary">
               EXPLORE MY WORKS
               <ArrowDownRight size={16} />
@@ -58,11 +109,26 @@ function Hero() {
             >
               GET IN TOUCH
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Right Content - Profile Image */}
-        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <motion.div
+          className="order-1 flex justify-center lg:order-2 lg:justify-end"
+          initial={{
+            opacity: 0,
+            scale: shouldReduceMotion ? 1 : 0.95,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.9,
+            ease: "easeOut",
+            delay: shouldReduceMotion ? 0 : 0.2,
+          }}
+        >
           <div className="relative w-full max-w-md">
             {/* Image frame */}
             <div className="relative aspect-[4/5] overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -98,7 +164,7 @@ function Hero() {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

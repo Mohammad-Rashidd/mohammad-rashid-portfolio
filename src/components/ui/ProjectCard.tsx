@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 
 import type { Project } from "../../types/portfolio";
 
@@ -10,6 +11,7 @@ interface ProjectCardProps {
 
 function ProjectCard({ project }: ProjectCardProps) {
   const [imageError, setImageError] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <Link
@@ -20,12 +22,14 @@ function ProjectCard({ project }: ProjectCardProps) {
       {/* Project Image */}
       <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
         {!imageError ? (
-          <img
+          <motion.img
             src={project.thumbnail}
             alt={`${project.title} project preview`}
             loading="lazy"
             onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover"
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3">
@@ -39,9 +43,30 @@ function ProjectCard({ project }: ProjectCardProps) {
           </div>
         )}
 
+        {/* Dark Hover Overlay */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/45 group-focus-visible:bg-black/45"
+          aria-hidden="true"
+        />
+
         {/* View Project Icon */}
-        <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-[var(--color-border)] bg-[var(--color-bg)] transition-colors duration-300 group-hover:bg-[var(--color-text)] group-hover:text-[var(--color-bg)]">
-          <ArrowUpRight size={20} />
+        <motion.div
+          className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/70 bg-white text-black transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-focus-visible:rotate-45"
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.12 }}
+          aria-hidden="true"
+        >
+          <ArrowUpRight size={22} />
+        </motion.div>
+
+        {/* Hover Reveal Content */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-4 p-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span className="mono-text text-xs tracking-widest text-white/70">
+            EXPLORE PROJECT
+          </span>
+
+          <h3 className="display-heading mt-2 text-3xl text-white sm:text-4xl">
+            {project.title}
+          </h3>
         </div>
       </div>
 
@@ -67,7 +92,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Bottom Border */}
-      <div className="h-px w-full origin-left scale-x-0 bg-[var(--color-text)] transition-transform duration-300 group-hover:scale-x-100" />
+      <div className="h-px w-full origin-left scale-x-0 bg-[var(--color-text)] transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
     </Link>
   );
 }
