@@ -2,14 +2,8 @@ import { useState } from "react";
 import { NavLink } from "react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
+import { navigationLinks } from "../../data/navigation";
 import { useTheme } from "../shared/ThemeProvider";
-
-const navigationLinks = [
-  { label: "HOME", path: "/", end: true },
-  { label: "WORKS", path: "/works", end: false },
-  { label: "ABOUT", path: "/about", end: true },
-  { label: "CONTACT", path: "/contact", end: true },
-];
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -31,7 +25,7 @@ function Navbar() {
             <NavLink
               key={link.path}
               to={link.path}
-              end={link.end}
+              end={link.path === "/"}
               className={({ isActive }) =>
                 `text-xs font-bold tracking-[0.15em] transition-colors ${
                   isActive
@@ -79,7 +73,7 @@ function Navbar() {
             <NavLink
               key={link.path}
               to={link.path}
-              end={link.end}
+              end={link.path === "/"}
               onClick={closeMenu}
               className={({ isActive }) =>
                 `py-3 text-sm font-bold tracking-widest ${

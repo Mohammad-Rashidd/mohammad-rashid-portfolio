@@ -4,11 +4,11 @@ export interface PersonalInfo {
   role: string;
   shortDescription: string;
   location: string;
-  email: string;
+  email?: string;
   phone?: string;
   profileImage: string;
   resumeUrl: string;
-  availability: boolean;
+  availability?: boolean;
 }
 
 // Navigation links
